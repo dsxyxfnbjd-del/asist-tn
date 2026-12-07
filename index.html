@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<!-- saved from url=(0047)file:///C:/Users/RANIA/Desktop/index%20(2).html -->
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asist TN — Poster A0 PODC · Polytechnique Sousse</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — WARM EDITORIAL MINIMALISM / ARCHITECTURAL PRINT
+       ========================================================================== */
+    :root {
+      --studio-bg: #1C1917;
+      --paper-bg: #F4F0EA;
+      --card-bg: #FAF7F2;
+      --card-tint: #EFE9DF;
+      --espresso: #231A14;
+      --espresso-soft: #3D2E24;
+      --ink-secondary: #4A3F37;
+      --ink-muted: #6B5E53;
+      --champagne: #C6A678;
+      --champagne-light: #E6D3B3;
+      --poly-blue: #084B83;
+
+      /* PODC Tonal Accents */
+      --accent-p: #8C6239; /* Bronze Umber */
+      --accent-o: #4A4640; /* Warm Slate */
+      --accent-d: #9E472A; /* Muted Terracotta */
+      --accent-c: #3E5641; /* Deep Olive Sage */
+
+      /* Self-contained Editorial & Geometric Font Stacks */
+      --font-serif: Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    }
+
+    /* ==========================================================================
+       2. RESET & DARK STUDIO WORKSPACE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--studio-bg);
+      color: var(--espresso);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Control Bar */
+    .studio-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      background-color: var(--espresso);
+      border-bottom: 1.5px solid var(--champagne);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      color: var(--paper-bg);
+    }
+
+    .toolbar-left, .toolbar-center, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      padding-right: 10px;
+      border-right: 1px solid rgba(198, 166, 120, 0.35);
+    }
+
+    .brand-pill span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--champagne);
+      background: rgba(198, 166, 120, 0.14);
+      border: 1px solid rgba(198, 166, 120, 0.38);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tb-btn {
+      appearance: none;
+      border: 1px solid rgba(244, 240, 234, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--paper-bg);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .tb-btn:hover {
+      background: rgba(198, 166, 120, 0.2);
+      border-color: var(--champagne);
+    }
+
+    .tb-btn.active {
+      background: rgba(198, 166, 120, 0.3);
+      border-color: var(--champagne);
+      color: #FFFFFF;
+    }
+
+    .tb-btn.primary {
+      background: var(--champagne);
+      border-color: var(--champagne);
+      color: #1A130E;
+      font-weight: 700;
+    }
+
+    .tb-btn.primary:hover {
+      background: #D7BA8E;
+      transform: translateY(-1px);
+    }
+
+    /* Non-intrusive Toast Notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 2000;
+      background: var(--espresso);
+      color: var(--paper-bg);
+      border: 1.5px solid var(--champagne);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast-msg.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Workspace Container */
+    .workspace-shell {
+      width: 100%;
+      padding: 20px 12px 44px 12px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: auto;
+    }
+
+    /* ==========================================================================
+       3. SCALING WRAPPER (#poster-stage) & NATIVE A1 CANVAS (#poster: 2245x3179)
+       ========================================================================== */
+    #poster-stage {
+      position: relative;
+      margin: 0 auto;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      border-radius: 4px;
+      background-color: var(--paper-bg);
+    }
+
+    #poster {
+      width: 2245px;
+      height: 3179px;
+      transform-origin: top left;
+      background-color: var(--paper-bg);
+      color: var(--espresso);
+      padding: 34px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle architectural grid texture on paper */
+    .paper-texture {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        radial-gradient(rgba(35, 26, 20, 0.045) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    #poster > header,
+    #poster > section,
+    #poster > footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Inline Editing Highlights on Screen */
+    [contenteditable="true"]:hover {
+      outline: 2px dashed rgba(140, 98, 57, 0.7);
+      outline-offset: 3px;
+      border-radius: 4px;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 2.5px solid var(--champagne);
+      outline-offset: 3px;
+      background-color: rgba(198, 166, 120, 0.14);
+      border-radius: 4px;
+    }
+
+    /* ==========================================================================
+       4. HEADER BAND (#231A14 ESPRESSO ARCHITECTURAL HERO)
+       ========================================================================== */
+    .header-band {
+      background: linear-gradient(135deg, #1E1611 0%, #231A14 55%, #38281D 100%);
+      color: var(--paper-bg);
+      border: 2.5px solid var(--champagne);
+      border-radius: 16px;
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .header-top-grid {
+      display: grid;
+      grid-template-columns: 1.52fr 1fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    /* Left Side of Header: University Logo + Course Meta + Dictionary Brand */
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .univ-strip {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(198, 166, 120, 0.35);
+    }
+
+    .univ-meta-text {
+      font-family: var(--font-mono);
+      font-size: 17.82px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--champagne-light);
+      line-height: 1.45;
+    }
+
+    .dictionary-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .m3ak-wordmark {
+      font-family: var(--font-serif);
+      font-size: 129.36px;
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      color: #FAF7F2;
+    }
+
+    .phonetic-box {
+      border-left: 2.5px solid var(--champagne);
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .phonetic-tag {
+      font-family: var(--font-mono);
+      font-size: 21.12px;
+      font-weight: 600;
+      color: var(--champagne);
+      letter-spacing: 0.06em;
+    }
+
+    .category-tag {
+      font-family: var(--font-mono);
+      font-size: 18.48px;
+      font-weight: 600;
+      color: #EAE2D6;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 27.72px;
+      line-height: 1.35;
+      color: #EFE8DD;
+    }
+
+    /* Right Side of Header: 5-Member Attribution Panel */
+    .team-panel {
+      background: rgba(250, 247, 242, 0.06);
+      border: 2px solid var(--champagne);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .team-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(198, 166, 120, 0.35);
+      padding-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 17.82px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .team-rows {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .team-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: rgba(26, 19, 14, 0.65);
+      border: 1px solid rgba(198, 166, 120, 0.28);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 19.8px;
+      line-height: 1.25;
+    }
+
+    .pill-badge {
+      font-family: var(--font-mono);
+      font-size: 17.16px;
+      font-weight: 700;
+      color: #FAF7F2;
+      min-width: 34px;
+      text-align: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .t-name {
+      font-weight: 700;
+      color: var(--champagne-light);
+      min-width: 72px;
+    }
+
+    .t-desc {
+      color: #F2ECE3;
+      font-weight: 500;
+    }
+
+    /* Three Side-by-Side Pitch Cards Inside Header Band */
+    .pitch-section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(198, 166, 120, 0.35);
+      padding-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 17.82px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .pitch-owner-badge {
+      background: rgba(198, 166, 120, 0.2);
+      border: 1px solid var(--champagne);
+      color: #FAF7F2;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .pitch-cards-grid {
+      display: grid;
+      grid-template-columns: 0.96fr 1.02fr 1.22fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .pitch-card {
+      background: rgba(250, 247, 242, 0.07);
+      border: 1.5px solid rgba(198, 166, 120, 0.45);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pitch-card-title {
+      font-family: var(--font-mono);
+      font-size: 19.14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      border-bottom: 1px solid rgba(198, 166, 120, 0.28);
+      padding-bottom: 7px;
+    }
+
+    .pitch-body {
+      font-size: 21.12px;
+      line-height: 1.42;
+      color: #F4EFE7;
+    }
+
+    .stat-duo {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(198, 166, 120, 0.25);
+    }
+
+    .stat-box {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+    }
+
+    .stat-box strong {
+      font-family: var(--font-serif);
+      font-size: 50.16px;
+      font-weight: 700;
+      color: var(--champagne);
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stat-box span {
+      font-size: 17.82px;
+      color: #DDD2C3;
+      line-height: 1.25;
+    }
+
+    /* MVP + Smartphone Mockup inside Card 03 */
+    .mvp-split {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 14px;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    .mvp-module-list {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mvp-mod-item {
+      background: rgba(24, 17, 13, 0.68);
+      border: 1px solid rgba(198, 166, 120, 0.38);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 18.48px;
+      line-height: 1.3;
+      color: #FAF7F2;
+    }
+
+    .mvp-mod-item b {
+      color: var(--champagne);
+      font-family: var(--font-mono);
+      font-size: 16.5px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .chat-phone-card {
+      background: var(--card-bg);
+      color: var(--espresso);
+      border: 2px solid var(--champagne);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .chat-phone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(35, 26, 20, 0.18);
+      padding-bottom: 6px;
+      font-size: 17.82px;
+      font-weight: 700;
+    }
+
+    .status-live {
+      font-family: var(--font-mono);
+      font-size: 14.52px;
+      background: #DCEAD9;
+      color: #244228;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .bubble-user {
+      align-self: flex-end;
+      background: var(--espresso);
+      color: #FAF7F2;
+      padding: 8px 11px;
+      border-radius: 10px 10px 2px 10px;
+      font-size: 17.82px;
+      line-height: 1.32;
+      max-width: 92%;
+    }
+
+    .bubble-user small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 13.86px;
+      color: var(--champagne);
+      margin-bottom: 2px;
+    }
+
+    .bubble-bot {
+      align-self: flex-start;
+      background: var(--card-tint);
+      color: var(--espresso);
+      border: 1px solid rgba(35, 26, 20, 0.2);
+      padding: 8px 11px;
+      border-radius: 10px 10px 10px 2px;
+      font-size: 17.82px;
+      line-height: 1.32;
+      max-width: 96%;
+    }
+
+    .bubble-bot small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 13.86px;
+      color: var(--accent-p);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    /* ==========================================================================
+       5. 2×2 BALANCED PODC GRID (4 EQUAL QUADRANTS ON #F4F0EA)
+       ========================================================================== */
+    .podc-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 22px;
+      min-height: 0;
+    }
+
+    .quadrant {
+      background: var(--card-bg);
+      border: 2px solid var(--espresso);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quadrant::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+    }
+    .q-p::before { background: var(--accent-p); }
+    .q-o::before { background: var(--accent-o); }
+    .q-d::before { background: var(--accent-d); }
+    .q-c::before { background: var(--accent-c); }
+
+    .quad-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid rgba(35, 26, 20, 0.22);
+      padding-bottom: 9px;
+      padding-top: 3px;
+    }
+
+    .quad-heading-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .quad-initial {
+      font-family: var(--font-serif);
+      font-size: 50.16px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .q-p .quad-initial { color: var(--accent-p); }
+    .q-o .quad-initial { color: var(--accent-o); }
+    .q-d .quad-initial { color: var(--accent-d); }
+    .q-c .quad-initial { color: var(--accent-c); }
+
+    .quad-name {
+      font-family: var(--font-serif);
+      font-size: 36.96px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--espresso);
+    }
+
+    .quad-member-tag {
+      font-family: var(--font-mono);
+      font-size: 18.48px;
+      font-weight: 700;
+      color: #FAF7F2;
+      padding: 5px 13px;
+      border-radius: 7px;
+      letter-spacing: 0.04em;
+    }
+    .q-p .quad-member-tag { background: var(--accent-p); }
+    .q-o .quad-member-tag { background: var(--accent-o); }
+    .q-d .quad-member-tag { background: var(--accent-d); }
+    .q-c .quad-member-tag { background: var(--accent-c); }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sec-label {
+      font-family: var(--font-mono);
+      font-size: 17.82px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--espresso);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(35, 26, 20, 0.22);
+    }
+
+    /* Mission & Vision Box */
+    .mission-box {
+      background: var(--paper-bg);
+      border-left: 5px solid var(--accent-p);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      font-size: 19.8px;
+      line-height: 1.38;
+    }
+
+    /* 2x2 SWOT Grid */
+    .swot-matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1.5px solid rgba(35, 26, 20, 0.35);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--paper-bg);
+    }
+
+    .swot-box {
+      padding: 9px 13px;
+      font-size: 19.14px;
+      line-height: 1.32;
+    }
+    .swot-box:nth-child(1) { border-right: 1px solid rgba(35, 26, 20, 0.25); border-bottom: 1px solid rgba(35, 26, 20, 0.25); }
+    .swot-box:nth-child(2) { border-bottom: 1px solid rgba(35, 26, 20, 0.25); }
+    .swot-box:nth-child(3) { border-right: 1px solid rgba(35, 26, 20, 0.25); }
+
+    .swot-title {
+      font-family: var(--font-mono);
+      font-size: 15.84px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* SMART Objectives */
+    .smart-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .smart-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--paper-bg);
+      border: 1px solid rgba(35, 26, 20, 0.16);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 19.54px;
+      line-height: 1.34;
+    }
+
+    .smart-pill {
+      font-family: var(--font-mono);
+      font-size: 16.5px;
+      font-weight: 700;
+      background: var(--accent-p);
+      color: #FAF7F2;
+      padding: 2px 8px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Editorial Tables (Risks, RACI, Leadership, KPI) */
+    .arch-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--paper-bg);
+      border: 1.5px solid rgba(35, 26, 20, 0.35);
+      font-size: 19.14px;
+      line-height: 1.3;
+    }
+
+    .arch-table th {
+      background: #E5DDD0;
+      color: var(--espresso);
+      font-family: var(--font-mono);
+      font-size: 16.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1.5px solid var(--espresso);
+    }
+
+    .arch-table td {
+      padding: 7.5px 10px;
+      border-bottom: 1px solid rgba(35, 26, 20, 0.2);
+      vertical-align: middle;
+    }
+
+    .arch-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .raci-col {
+      text-align: center !important;
+      width: 68px;
+    }
+
+    .raci-chip {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 16.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      min-width: 30px;
+      text-align: center;
+    }
+    .r-badge { background: var(--espresso); color: #FAF7F2; }
+    .a-badge { background: var(--accent-p); color: #FAF7F2; }
+    .c-badge { background: #DED3C3; color: var(--espresso); }
+    .i-badge { background: transparent; border: 1px solid rgba(35, 26, 20, 0.35); color: var(--ink-muted); }
+
+    /* 5 Resources Grid */
+    .res-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .res-card {
+      background: var(--paper-bg);
+      border: 1px solid rgba(35, 26, 20, 0.16);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 18.74px;
+      line-height: 1.3;
+    }
+
+    .res-card.span-2 {
+      grid-column: span 2;
+    }
+
+    .res-card b {
+      font-family: var(--font-mono);
+      font-size: 16.5px;
+      color: var(--accent-o);
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    /* Tools Row */
+    .tools-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .tool-badge {
+      background: var(--paper-bg);
+      border: 1.5px solid rgba(35, 26, 20, 0.28);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 17.82px;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    /* Quadrant D — Communication & DESC */
+    .comm-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .comm-box {
+      background: var(--paper-bg);
+      border: 1px solid rgba(35, 26, 20, 0.18);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 18.48px;
+      line-height: 1.3;
+    }
+
+    .comm-box b {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 15.84px;
+      color: var(--accent-d);
+      margin-bottom: 3px;
+    }
+
+    .desc-panel {
+      background: #F4EAE3;
+      border: 1.5px solid rgba(158, 71, 42, 0.42);
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 19.14px;
+      line-height: 1.34;
+    }
+
+    .desc-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 7px 0;
+    }
+
+    .desc-step {
+      background: var(--card-bg);
+      border: 1px solid rgba(158, 71, 42, 0.35);
+      border-radius: 6px;
+      padding: 5px 8px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 15.84px;
+      font-weight: 600;
+    }
+
+    .desc-step strong {
+      color: var(--accent-d);
+      font-size: 17.82px;
+    }
+
+    /* Quadrant C — 4 Control Steps, KPIs & Ishikawa */
+    .steps-quad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .c-step-card {
+      background: var(--paper-bg);
+      border: 1.5px solid rgba(62, 86, 65, 0.38);
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 18.22px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .c-step-card span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 15.18px;
+      font-weight: 700;
+      color: var(--accent-c);
+      margin-bottom: 3px;
+    }
+
+    .kpi-pill {
+      font-family: var(--font-mono);
+      font-size: 15.84px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      display: inline-block;
+    }
+    .kpi-ok { background: #DCEAD9; color: #244228; }
+    .kpi-gap { background: #F5E6D3; color: #8C4A1C; }
+
+    .ishikawa-panel {
+      background: #EAF0E9;
+      border: 1.5px solid rgba(62, 86, 65, 0.42);
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 19.14px;
+      line-height: 1.35;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ish-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .ish-tag {
+      font-family: var(--font-mono);
+      font-size: 15.84px;
+      font-weight: 700;
+      color: var(--accent-c);
+      text-transform: uppercase;
+      min-width: 142px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. BOTTOM STRIP (#231A14): LE FIL ROUGE (75%) + FORMULAIRE QR CODE (25%)
+       ========================================================================== */
+    .bottom-strip {
+      background: var(--espresso);
+      color: var(--paper-bg);
+      border: 2.5px solid var(--champagne);
+      border-radius: 16px;
+      padding: 18px 26px;
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 24px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .fil-rouge-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      border-right: 1px solid rgba(198, 166, 120, 0.35);
+      padding-right: 22px;
+    }
+
+    .fil-rouge-kicker {
+      font-family: var(--font-mono);
+      font-size: 18.48px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .podc-loop-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 21.12px;
+      font-weight: 600;
+    }
+
+    .loop-node {
+      background: rgba(250, 247, 242, 0.08);
+      border: 1px solid rgba(198, 166, 120, 0.45);
+      padding: 7px 13px;
+      border-radius: 8px;
+      color: #FAF7F2;
+    }
+
+    .loop-node strong {
+      color: var(--champagne);
+      font-family: var(--font-mono);
+    }
+
+    .loop-arrow {
+      color: var(--champagne);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 23.76px;
+    }
+
+    .loop-return {
+      background: var(--champagne);
+      color: #1A130E;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+    }
+
+    .bottom-submeta {
+      font-family: var(--font-mono);
+      font-size: 17.16px;
+      color: #CFC3B3;
+    }
+
+    /* Dedicated FORMULAIRE QR CODE Module (36mm x 36mm = 136px x 136px at A1) */
+    .qr-module {
+      background: rgba(250, 247, 242, 0.07);
+      border: 1.5px solid var(--champagne);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .qr-box-36mm {
+      width: 136px;
+      height: 136px;
+      flex-shrink: 0;
+      background-color: #FFFFFF;
+      border: 2px solid var(--champagne);
+      border-radius: 8px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    /* L-shaped registration corners */
+    .qr-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--espresso);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .qr-tl { top: 6px; left: 6px; border-width: 3px 0 0 3px; }
+    .qr-tr { top: 6px; right: 6px; border-width: 3px 3px 0 0; }
+    .qr-bl { bottom: 6px; left: 6px; border-width: 0 0 3px 3px; }
+    .qr-br { bottom: 6px; right: 6px; border-width: 0 3px 3px 0; }
+
+    /* Crosshair registration guides */
+    .qr-cross-h {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 50%;
+      border-top: 1px dashed rgba(140, 98, 57, 0.45);
+      pointer-events: none;
+    }
+    .qr-cross-v {
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      left: 50%;
+      border-left: 1px dashed rgba(140, 98, 57, 0.45);
+      pointer-events: none;
+    }
+
+    .qr-placeholder-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .qr-placeholder-content span {
+      font-family: var(--font-mono);
+      font-size: 14.52px;
+      font-weight: 700;
+      color: var(--espresso);
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+    }
+
+    #qr-preview-img {
+      position: absolute;
+      inset: 6px;
+      width: calc(100% - 12px);
+      height: calc(100% - 12px);
+      object-fit: contain;
+      background: #FFFFFF;
+      z-index: 4;
+      display: none;
+    }
+
+    .qr-caption-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .qr-title {
+      font-family: var(--font-mono);
+      font-size: 18.48px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--champagne);
+      text-transform: uppercase;
+    }
+
+    .qr-desc {
+      font-size: 18.48px;
+      line-height: 1.35;
+      color: #F4EFE7;
+    }
+
+    .qr-hint {
+      font-family: var(--font-mono);
+      font-size: 15.18px;
+      color: #CFC3B3;
+      line-height: 1.3;
+    }
+
+
+    /* ALL POSTER TEXT IN BOLD (GRAS) */
+    #poster, #poster * { font-weight: 700 !important; }
+
+    /* ==========================================================================
+       7. TRUE A1 PRINT STYLESHEET (@page 594mm x 841mm)
+       ========================================================================== */
+    @page {
+      size: 594mm 841mm;
+      margin: 0;
+    }
+
+    @media print {
+      .studio-toolbar,
+      .toast-msg,
+      .no-print {
+        display: none !important;
+      }
+
+      html, body {
+        width: 594mm !important;
+        height: 841mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: var(--paper-bg) !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .workspace-shell {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        width: 594mm !important;
+        height: 841mm !important;
+      }
+
+      #poster-stage {
+        width: 594mm !important;
+        height: 841mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+
+      #poster {
+        transform: none !important;
+        width: 594mm !important;
+        height: 841mm !important;
+        margin: 0 !important;
+      }
+
+      [contenteditable="true"] {
+        outline: none !important;
+        background-color: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY STUDIO CONTROL BAR (HIDDEN WHEN PRINTING)
+       ======================================================================== -->
+  <nav class="studio-toolbar no-print" aria-label="Barre d'outils du poster A1">
+    <div class="toolbar-left">
+      <div class="brand-pill">
+        m3ak <span>A0 · 841 × 1189 mm</span>
+      </div>
+      <button type="button" class="tb-btn active" id="btn-fit" onclick="setZoom('fit')">
+        Ajuster à l'écran (Fit)
+      </button>
+      <button type="button" class="tb-btn" id="btn-0.25" onclick="setZoom(0.25)">25%</button>
+      <button type="button" class="tb-btn" id="btn-0.5" onclick="setZoom(0.5)">50%</button>
+      <button type="button" class="tb-btn" id="btn-0.75" onclick="setZoom(0.75)">75%</button>
+      <button type="button" class="tb-btn" id="btn-1" onclick="setZoom(1)">100%</button>
+    </div>
+
+    <div class="toolbar-right">
+      <input type="file" id="qr-file-input" accept="image/*" style="display: none;" onchange="handleQrUpload(event)">
+      <button type="button" class="tb-btn" onclick="triggerQrPicker()">
+        Charger image QR
+      </button>
+      <button type="button" class="tb-btn" onclick="resetQrImage()">
+        Réinitialiser QR
+      </button>
+      <button type="button" class="tb-btn primary" onclick="printPosterA1()">
+        Imprimer / PDF A0
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Feedback Banner -->
+  <div id="toast-msg" class="toast-msg no-print" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       RESPONSIVE WORKSPACE & SCALING STAGE (#poster-stage -> #poster)
+       ======================================================================== -->
+  <div class="workspace-shell">
+    <div id="poster-stage" style="width: 1683px; height: 2383px;">
+      <main id="poster" aria-label="Poster A1 m3ak — Polytechnique Sousse" style="transform: scale(0.749666);">
+        <div class="paper-texture"></div>
+
+        <!-- ==================================================================
+             1. HEADER BAND (#231A14): LOGO POLYTECHNIQUE SOUSSE, M3AK, 5 MEMBRES & PITCH
+             ================================================================== -->
+        <header class="header-band">
+          <div class="header-top-grid">
+            <!-- Left: University Logo + Dictionary Brand Block -->
+            <div class="hero-left">
+              <div class="univ-strip">
+                <!-- Faithful Inline SVG Logo of Polytechnique Sousse -->
+                <svg width="210" height="92" viewBox="0 0 230 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Polytechnique Sousse">
+                  <rect x="2" y="2" width="226" height="96" rx="12" fill="#084B83" stroke="#C6A678" stroke-width="3"></rect>
+                  <!-- "P" -->
+                  <path d="M22 18H44C54.5 18 61 23.8 61 33.2C61 42.6 54.5 48.5 44 48.5H34.5V65H22V18ZM34.5 38.8H42.6C46.8 38.8 49.2 36.7 49.2 33.2C49.2 29.7 46.8 27.6 42.6 27.6H34.5V38.8Z" fill="#FFFFFF"></path>
+                  <!-- Rounded-square "o" with hexagonal nut cutout -->
+                  <rect x="65" y="27" width="38" height="38" rx="10" fill="#FFFFFF"></rect>
+                  <circle cx="84" cy="46" r="13.5" fill="#084B83"></circle>
+                  <polygon points="84,35 93.5,40.5 93.5,51.5 84,57 74.5,51.5 74.5,40.5" fill="#FFFFFF"></polygon>
+                  <circle cx="84" cy="46" r="5.5" fill="#084B83"></circle>
+                  <!-- "l" -->
+                  <rect x="108" y="18" width="12" height="47" fill="#FFFFFF"></rect>
+                  <!-- "SOUSSE" above "y" -->
+                  <text x="125" y="24" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="15.18" letter-spacing="0.8">SOUSSE</text>
+                  <!-- "y" with descender bar -->
+                  <path d="M124 28H136.5L144.5 50.5L152 28H164L149.5 68.5C146.5 76.8 141.5 81.5 132.5 81.5H122V71.5H131.5C135.2 71.5 137.4 69.8 138.8 66L139.2 64.8L124 28Z" fill="#FFFFFF"></path>
+                  <!-- "technique" beneath "Pol" + extended horizontal bar -->
+                  <text x="22" y="81" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="23.1" letter-spacing="-0.2">technique</text>
+                  <rect x="115" y="71.5" width="32" height="10" rx="2" fill="#FFFFFF"></rect>
+                </svg>
+
+                <div class="univ-meta-text" contenteditable="true">
+                  ÉCOLE POLYTECHNIQUE DE SOUSSE · GÉNIE LOGICIEL &amp; GESTION D'ENTREPRISE · ENSEIGNANTE : MME HEND HCEN
+                </div>
+              </div>
+
+              <!-- Dictionary-Style Brand Block -->
+              <div class="dictionary-block">
+                <div class="brand-title-row">
+                  <!-- Minimal Architectural m3 Monogram -->
+                  <svg width="86" height="86" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Monogramme m3ak">
+                    <rect x="2" y="2" width="84" height="84" rx="18" fill="#1A130E" stroke="#C6A678" stroke-width="2.5"></rect>
+                    <path d="M22 64V38C22 25.85 31.85 16 44 16C56.15 16 66 25.85 66 38V64" stroke="#C6A678" stroke-width="2.2"></path>
+                    <line x1="16" y1="64" x2="72" y2="64" stroke="#C6A678" stroke-width="2"></line>
+                    <text x="44" y="53" text-anchor="middle" fill="#FAF7F2" font-family="Georgia, serif" font-weight="700" font-size="35.64">m3</text>
+                    <circle cx="67" cy="22" r="4.5" fill="#C6A678"></circle>
+                  </svg>
+
+                  <h1 class="m3ak-wordmark" contenteditable="true">m3ak</h1>
+
+                  <div class="phonetic-box">
+                    <div class="phonetic-tag" contenteditable="true">[mʕaːk] · PLATEFORME IT &amp; CHATBOT DERJA</div>
+                    <div class="category-tag" contenteditable="true">SUPPORT TECHNIQUE INTELLIGENT · CAMPUS &amp; PME TUNISIE</div>
+                  </div>
+                </div>
+
+                <p class="hero-tagline" contenteditable="true">
+                  « Le support technique tunisien qui parle votre langue — un diagnostic en 30 secondes. »
+                </p>
+              </div>
+            </div>
+
+            <!-- Right: 5-Member Attribution Panel (Strictly Nom 1 to Nom 5) -->
+            <aside class="team-panel" aria-label="Équipe Projet de 5 Membres">
+              <div class="team-panel-head">
+                <span contenteditable="true">ÉQUIPE PROJET · 5 MEMBRES</span>
+                <span contenteditable="true">GROUPE GL · 2ÈME ANNÉE</span>
+              </div>
+              <ul class="team-rows">
+                <li class="team-row">
+                  <span class="pill-badge" style="background: #C6A678; color: #1A130E;">00</span>
+                  <span class="t-name" contenteditable="true">Douaa</span>
+                  <span class="t-desc" contenteditable="true">Presentation(probleme) ,Organiser </span>
+                </li>
+                <li class="team-row">
+                  <span class="pill-badge" style="background: var(--accent-p);">P</span>
+                  <span class="t-name" contenteditable="true">Maram</span>
+                  <span class="t-desc" contenteditable="true">P · Planifier (SWOT, SMART, Gantt, Risques)</span>
+                </li>
+                <li class="team-row">
+                  <span class="pill-badge" style="background: var(--accent-o);">O</span>
+                  <span class="t-name" contenteditable="true">Mouhib</span>
+                  <span class="t-desc" contenteditable="true">O ·  Presentation(solution) (Organigramme, RACI, Ressources)</span>
+                </li>
+                <li class="team-row">
+                  <span class="pill-badge" style="background: var(--accent-d);">D</span>
+                  <span class="t-name" contenteditable="true">Rania</span>
+                  <span class="t-desc" contenteditable="true">D · Diriger (Leadership, Maslow, Méthode DESC)</span>
+                </li>
+                <li class="team-row">
+                  <span class="pill-badge" style="background: var(--accent-c);">C</span>
+                  <span class="t-name" contenteditable="true">Motaz</span>
+                  <span class="t-desc" contenteditable="true">C · Contrôler (4 Étapes, KPI, Burndown, Ishikawa)</span>
+                </li>
+              </ul>
+            </aside>
+          </div>
+
+          <!-- Sub-bar for Nom 1's Section -->
+          <div class="pitch-section-bar">
+            <span contenteditable="true">00 · VISION STRATÉGIQUE, PROBLÈME TERRAIN &amp; ARCHITECTURE DU MVP</span>
+            <span class="pitch-owner-badge" contenteditable="true">Présenté par : Mouhib</span>
+          </div>
+
+          <!-- Three Side-by-Side Pitch Cards -->
+          <div class="pitch-cards-grid">
+            <!-- Card 01: Le Problème -->
+            <div class="pitch-card">
+              <h2 class="pitch-card-title" contenteditable="true">01 · LE PROBLÈME</h2>
+              <p class="pitch-body" contenteditable="true">
+                Dans les PME et laboratoires universitaires tunisiens, les pannes informatiques sont signalées informellement sur WhatsApp ou par email, générant des oublis fréquents et zéro traçabilité.
+              </p>
+              <div class="stat-duo">
+                <div class="stat-box">
+                  <strong contenteditable="true">90.4 %</strong>
+                  <span contenteditable="true">des PME &amp; labos sondés perdent des demandes IT sans suivi</span>
+                </div>
+                <div class="stat-box">
+                  <strong contenteditable="true">48 h</strong>
+                  <span contenteditable="true">délai moyen avant prise en charge</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 02: La Solution Chatbot -->
+            <div class="pitch-card">
+              <h2 class="pitch-card-title" contenteditable="true">02 · LA SOLUTION CHATBOT</h2>
+              <p class="pitch-body" contenteditable="true">
+                Un assistant conversationnel <strong>NLP entraîné en Derja tunisien</strong> (écriture latine &amp; arabe) qui guide l'utilisateur étape par étape pour résoudre les pannes courantes ou qualifie et crée un ticket structuré en <strong>&lt; 30 s</strong>.
+              </p>
+              <div class="stat-duo">
+                <div class="stat-box">
+                  <strong contenteditable="true">&lt; 30 s</strong>
+                  <span contenteditable="true">création d'un ticket qualifié</span>
+                </div>
+                <div class="stat-box">
+                  <strong contenteditable="true">2030</strong>
+                  <span contenteditable="true">vision : leader du support IT en derja</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 03: Le MVP & Aperçu UI -->
+            <div class="pitch-card">
+              <h2 class="pitch-card-title" contenteditable="true">03 · LE MVP &amp; APERÇU UI</h2>
+              <div class="mvp-split">
+                <div class="mvp-module-list">
+                  <div class="mvp-mod-item" contenteditable="true">
+                    <b>1. Chatbot Derja FAQ</b>
+                    Diagnostic guidé N1 en dialecte tunisien.
+                  </div>
+                  <div class="mvp-mod-item" contenteditable="true">
+                    <b>2. Portail Tickets &lt; 30s</b>
+                    Escalade auto avec catégorie &amp; priorité.
+                  </div>
+                  <div class="mvp-mod-item" contenteditable="true">
+                    <b>3. Dashboard KPI</b>
+                    Suivi temps réel des pannes &amp; SLA.
+                  </div>
+                </div>
+
+                <!-- Smartphone Chat Mockup -->
+                <div class="chat-phone-card" aria-label="Aperçu du chatbot m3ak">
+                  <div class="chat-phone-top">
+                    <span contenteditable="true">m3ak · Support Labo</span>
+                    <span class="status-live" contenteditable="true">● ACTIF</span>
+                  </div>
+                  <div class="bubble-user" contenteditable="true">
+                    <small>ÉTUDIANT · LABO 3</small>
+                    « El réseau tayeh fel labo 3 »
+                  </div>
+                  <div class="bubble-bot" contenteditable="true">
+                    <small>BOT M3AK · DERJA NLP</small>
+                    « Vérifiez le câble RJ45 ou passez sur <strong>Poly-WiFi-5G</strong>. Ticket <strong>#104</strong> créé (24s). »
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- ==================================================================
+             2. 2×2 BALANCED PODC GRID (P, O, D, C)
+             ================================================================== -->
+        <section class="podc-grid" aria-label="Processus de Gestion PODC">
+
+          <!-- ================================================================
+               QUADRANT P · PLANIFIER (NOM 2 — BRONZE UMBER #8C6239)
+               ================================================================ -->
+          <article class="quadrant q-p">
+            <div class="quad-top">
+              <div class="quad-heading-group">
+                <span class="quad-initial">P</span>
+                <h2 class="quad-name" contenteditable="true">PLANIFIER</h2>
+              </div>
+              <span class="quad-member-tag" contenteditable="true"> Maram</span>
+            </div>
+
+            <!-- Mission & Vision -->
+            <div class="mission-box" contenteditable="true">
+              <strong>Mission :</strong> Automatiser le diagnostic IT de niveau 1 en derja pour résoudre <strong>65 %</strong> des incidents courants sans déplacement. &nbsp;|&nbsp; <strong>Vision :</strong> Devenir la référence tunisienne du support IT intelligent d'ici <strong>2030</strong>.
+            </div>
+
+            <!-- 2x2 SWOT Matrix -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">Matrice SWOT</h3>
+              <div class="swot-matrix">
+                <div class="swot-box" contenteditable="true">
+                  <span class="swot-title" style="color: var(--accent-c);">Forces (Strengths)</span>
+                  Compréhension native du derja (latin/arabe) ; création de ticket en &lt; 30 s.
+                </div>
+                <div class="swot-box" contenteditable="true">
+                  <span class="swot-title" style="color: var(--accent-d);">Faiblesses (Weaknesses)</span>
+                  Équipe junior (5 étudiants) ; corpus initial limité sur les pannes matérielles rares.
+                </div>
+                <div class="swot-box" contenteditable="true">
+                  <span class="swot-title" style="color: var(--accent-p);">Opportunités</span>
+                  Digitalisation des PME tunisiennes et modernisation des laboratoires universitaires.
+                </div>
+                <div class="swot-box" contenteditable="true">
+                  <span class="swot-title" style="color: var(--accent-o);">Menaces</span>
+                  Habitude du tout-WhatsApp ; concurrents internationaux établis (Jira, Zendesk).
+                </div>
+              </div>
+            </div>
+
+            <!-- 2 SMART Objectives -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">2 Objectifs SMART</h3>
+              <div class="smart-stack">
+                <div class="smart-row" contenteditable="true">
+                  <span class="smart-pill">S1</span>
+                  <span>Livrer le <strong>MVP complet</strong> (Chatbot Derja + Portail Tickets + Dashboard KPI) validé par tests d'acceptation le <strong>15 mars 2027</strong>.</span>
+                </div>
+                <div class="smart-row" contenteditable="true">
+                  <span class="smart-pill">S2</span>
+                  <span>Déployer la solution auprès de <strong>15 PME et laboratoires pilotes</strong> (Sousse/Tunis) avec <strong>≥ 65 % de résolution auto</strong> d'ici le <strong>30 mai 2027</strong>.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 12-Week Visual Gantt Chart -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">Diagramme de Gantt (MVP · 12 Semaines)</h3>
+              <svg width="100%" height="142" viewBox="0 0 980 142" xmlns="http://www.w3.org/2000/svg" aria-label="Diagramme de Gantt sur 12 semaines">
+                <rect x="0" y="0" width="980" height="142" rx="8" fill="#F4F0EA" stroke="rgba(35,26,20,0.28)" stroke-width="1.5"></rect>
+                <g font-family="monospace" font-size="17.16" fill="#4A3F37" font-weight="700">
+                  <text x="275" y="21">S1</text><text x="332" y="21">S2</text>
+                  <text x="389" y="21">S3</text><text x="446" y="21">S4</text>
+                  <text x="503" y="21">S5</text><text x="560" y="21">S6</text>
+                  <text x="617" y="21">S7</text><text x="674" y="21">S8</text>
+                  <text x="731" y="21">S9</text><text x="785" y="21">S10</text>
+                  <text x="842" y="21">S11</text><text x="899" y="21">S12</text>
+                </g>
+                <line x1="14" y1="28" x2="966" y2="28" stroke="rgba(35,26,20,0.25)"></line>
+                <g stroke="rgba(35,26,20,0.12)" stroke-dasharray="3,3">
+                  <line x1="265" y1="28" x2="265" y2="135"></line>
+                  <line x1="379" y1="28" x2="379" y2="135"></line>
+                  <line x1="493" y1="28" x2="493" y2="135"></line>
+                  <line x1="607" y1="28" x2="607" y2="135"></line>
+                  <line x1="721" y1="28" x2="721" y2="135"></line>
+                  <line x1="835" y1="28" x2="835" y2="135"></line>
+                  <line x1="949" y1="28" x2="949" y2="135"></line>
+                </g>
+                <g font-family="sans-serif" font-size="18.48" fill="#231A14" font-weight="700">
+                  <text x="16" y="45">1. Analyse &amp; Besoins</text>
+                  <text x="16" y="67">2. Design UX/UI</text>
+                  <text x="16" y="89">3. Dev Portail &amp; Bot Derja</text>
+                  <text x="16" y="111">4. Tests Pilotes</text>
+                  <text x="16" y="133">5. Déploiement</text>
+                </g>
+                <rect x="265" y="33" width="114" height="15" rx="4" fill="#231A14"></rect>
+                <rect x="379" y="55" width="114" height="15" rx="4" fill="#5C3F28"></rect>
+                <rect x="493" y="77" width="285" height="15" rx="4" fill="#8C6239"></rect>
+                <rect x="721" y="99" width="171" height="15" rx="4" fill="#C6A678"></rect>
+                <rect x="835" y="121" width="114" height="15" rx="4" fill="#3E5641"></rect>
+              </svg>
+            </div>
+
+            <!-- 3 Risks & Mitigations -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">3 Risques &amp; Parades</h3>
+              <table class="arch-table">
+                <thead>
+                  <tr>
+                    <th style="width: 36%;" contenteditable="true">Risque identifié</th>
+                    <th contenteditable="true">Parade / Mitigation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td contenteditable="true"><strong>Ambiguïté du derja</strong></td>
+                    <td contenteditable="true">Dataset de 1 500 phrases locales + escalade auto vers technicien.</td>
+                  </tr>
+                  <tr>
+                    <td contenteditable="true"><strong>Retard de livraison</strong></td>
+                    <td contenteditable="true">Périmètre MVP verrouillé + marge tampon d'1 semaine en S12.</td>
+                  </tr>
+                  <tr>
+                    <td contenteditable="true"><strong>Faible adoption PME</strong></td>
+                    <td contenteditable="true">Démo interactive sur site + interface zéro formation.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               QUADRANT O · ORGANISER (NOM 3 — WARM SLATE #4A4640)
+               ================================================================ -->
+          <article class="quadrant q-o">
+            <div class="quad-top">
+              <div class="quad-heading-group">
+                <span class="quad-initial">O</span>
+                <h2 class="quad-name" contenteditable="true">ORGANISER</h2>
+              </div>
+              <span class="quad-member-tag" contenteditable="true">Doua</span>
+            </div>
+
+            <!-- Visual Organigramme -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">Organigramme &amp; Répartition des Rôles</h3>
+              <svg width="100%" height="148" viewBox="0 0 980 148" xmlns="http://www.w3.org/2000/svg" aria-label="Organigramme de l'équipe projet">
+                <line x1="490" y1="46" x2="490" y2="66" stroke="#4A4640" stroke-width="2"></line>
+                <line x1="122" y1="66" x2="858" y2="66" stroke="#4A4640" stroke-width="2"></line>
+                <line x1="122" y1="66" x2="122" y2="82" stroke="#4A4640" stroke-width="2"></line>
+                <line x1="367" y1="66" x2="367" y2="82" stroke="#4A4640" stroke-width="2"></line>
+                <line x1="612" y1="66" x2="612" y2="82" stroke="#4A4640" stroke-width="2"></line>
+                <line x1="858" y1="66" x2="858" y2="82" stroke="#4A4640" stroke-width="2"></line>
+
+                <!-- PO / Vision: Nom 1 -->
+                <rect x="330" y="4" width="320" height="42" rx="8" fill="#231A14" stroke="#C6A678" stroke-width="2"></rect>
+                <text x="490" y="23" text-anchor="middle" fill="#C6A678" font-family="sans-serif" font-weight="700" font-size="19.8">Douaa· Product Owner</text>
+                <text x="490" y="39" text-anchor="middle" fill="#FAF7F2" font-family="monospace" font-size="15.84">Vision, Besoin Client &amp; Backlog</text>
+
+                <!-- Nom 2 -->
+                <rect x="12" y="82" width="220" height="60" rx="8" fill="#F4F0EA" stroke="#8C6239" stroke-width="2"></rect>
+                <text x="122" y="103" text-anchor="middle" fill="#231A14" font-family="sans-serif" font-weight="700" font-size="19.8">Maram</text>
+                <text x="122" y="120" text-anchor="middle" fill="#8C6239" font-family="monospace" font-weight="700" font-size="15.84">Planification &amp; Risques</text>
+                <text x="122" y="135" text-anchor="middle" fill="#4A3F37" font-family="sans-serif" font-size="15.84">Gantt, SWOT &amp; SMART</text>
+
+                <!-- Nom 3 -->
+                <rect x="257" y="82" width="220" height="60" rx="8" fill="#F4F0EA" stroke="#4A4640" stroke-width="2"></rect>
+                <text x="367" y="103" text-anchor="middle" fill="#231A14" font-family="sans-serif" font-weight="700" font-size="19.8">Mouhib</text>
+                <text x="367" y="120" text-anchor="middle" fill="#4A4640" font-family="monospace" font-weight="700" font-size="15.84">CTO / Architecture</text>
+                <text x="367" y="135" text-anchor="middle" fill="#4A3F37" font-family="sans-serif" font-size="15.84">Portail Web &amp; Base Tickets</text>
+
+                <!-- Nom 4 -->
+                <rect x="502" y="82" width="220" height="60" rx="8" fill="#F4F0EA" stroke="#9E472A" stroke-width="2"></rect>
+                <text x="612" y="103" text-anchor="middle" fill="#231A14" font-family="sans-serif" font-weight="700" font-size="19.8">Rania</text>
+                <text x="612" y="120" text-anchor="middle" fill="#9E472A" font-family="monospace" font-weight="700" font-size="15.84">Scrum &amp; Lead NLP</text>
+                <text x="612" y="135" text-anchor="middle" fill="#4A3F37" font-family="sans-serif" font-size="15.84">Modèle Derja &amp; Équipe</text>
+
+                <!-- Nom 5 -->
+                <rect x="748" y="82" width="220" height="60" rx="8" fill="#F4F0EA" stroke="#3E5641" stroke-width="2"></rect>
+                <text x="858" y="103" text-anchor="middle" fill="#231A14" font-family="sans-serif" font-weight="700" font-size="19.8">Motaz</text>
+                <text x="858" y="120" text-anchor="middle" fill="#3E5641" font-family="monospace" font-weight="700" font-size="15.84">QA &amp; Contrôle KPI</text>
+                <text x="858" y="135" text-anchor="middle" fill="#4A3F37" font-family="sans-serif" font-size="15.84">Tests Pilotes &amp; Burndown</text>
+              </svg>
+            </div>
+
+            <!-- Color-Coded RACI Matrix -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">Matrice RACI (R: Réalise · A: Approuve · C: Consulté · I: Informé)</h3>
+              <table class="arch-table">
+                <thead>
+                  <tr>
+                    <th contenteditable="true">Livrable Clé</th>
+                    <th class="raci-col" contenteditable="true">Mouhib</th>
+                    <th class="raci-col" contenteditable="true">Doua</th>
+                    <th class="raci-col" contenteditable="true">Maram</th>
+                    <th class="raci-col" contenteditable="true">Rania</th>
+                    <th class="raci-col" contenteditable="true">Motaz0</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td contenteditable="true">Cahier des charges &amp; Corpus Derja</td>
+                    <td class="raci-col"><span class="raci-chip a-badge" contenteditable="true">A</span></td>
+                    <td class="raci-col"><span class="raci-chip c-badge" contenteditable="true">C</span></td>
+                    <td class="raci-col"><span class="raci-chip c-badge" contenteditable="true">C</span></td>
+                    <td class="raci-col"><span class="raci-chip r-badge" contenteditable="true">R</span></td>
+                    <td class="raci-col"><span class="raci-chip i-badge" contenteditable="true">I</span></td>
+                  </tr>
+                  <tr>
+                    <td contenteditable="true">Architecture &amp; Portail Tickets</td>
+                    <td class="raci-col"><span class="raci-chip a-badge" contenteditable="true">A</span></td>
+                    <td class="raci-col"><span class="raci-chip i-badge" contenteditable="true">I</span></td>
+                    <td class="raci-col"><span class="raci-chip r-badge" contenteditable="true">R</span></td>
+                    <td class="raci-col"><span class="raci-chip c-badge" contenteditable="true">C</span></td>
+                    <td class="raci-col"><span class="raci-chip c-badge" contenteditable="true">C</span></td>
+                  </tr>
+                  <tr>
+                    <td contenteditable="true">Moteur Chatbot NLP Derja</td>
+                    <td class="raci-col"><span class="raci-chip a-badge" contenteditable="true">A</span></td>
+                    <td class="raci-col"><span class="raci-chip i-badge" contenteditable="true">I</span></td>
+                    <td class="raci-col"><span class="raci-chip c-badge" contenteditable="true">C</span></td>
+                    <td class="raci-col"><span class="raci-chip r-badge" contenteditable="true">R</span></td>
+                    <td class="raci-col"><span class="raci-chip c-badge" contenteditable="true">C</span></td>
+                  </tr>
+                  <tr>
+                    <td contenteditable="true">Tests Pilotes &amp; Recette KPI</td>
+                    <td class="raci-col"><span class="raci-chip c-badge" contenteditable="true">C</span></td>
+                    <td class="raci-col"><span class="raci-chip i-badge" contenteditable="true">I</span></td>
+                    <td class="raci-col"><span class="raci-chip c-badge" contenteditable="true">C</span></td>
+                    <td class="raci-col"><span class="raci-chip c-badge" contenteditable="true">C</span></td>
+                    <td class="raci-col"><span class="raci-chip r-badge" contenteditable="true">R/A</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- The 5 Resources -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">Les 5 Ressources Mobilisées</h3>
+              <div class="res-grid">
+                <div class="res-card" contenteditable="true">
+                  <b>1. Humaines :</b> 5 élèves-ingénieurs polyvalents (Dev, IA, QA, Gestion).
+                </div>
+                <div class="res-card" contenteditable="true">
+                  <b>2. Financières :</b> <strong>1 800 DT</strong> (hébergement cloud VPS &amp; API NLP).
+                </div>
+                <div class="res-card" contenteditable="true">
+                  <b>3. Matérielles :</b> 5 PC portables, smartphones de test, serveur cloud.
+                </div>
+                <div class="res-card" contenteditable="true">
+                  <b>4. Informationnelles :</b> Enquête terrain (<strong>60 répondants</strong>) &amp; logs IT.
+                </div>
+                <div class="res-card span-2" contenteditable="true">
+                  <b>5. Temporelles :</b> 12 semaines cadencées en <strong>6 sprints agiles de 2 semaines</strong>.
+                </div>
+              </div>
+            </div>
+
+            <!-- Work Tools -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">Outils de Travail</h3>
+              <div class="tools-row">
+                <div class="tool-badge" contenteditable="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  GitHub
+                </div>
+                <div class="tool-badge" contenteditable="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><rect x="7" y="7" width="3" height="9"></rect><rect x="14" y="7" width="3" height="5"></rect></svg>
+                  Trello
+                </div>
+                <div class="tool-badge" contenteditable="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"></path><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"></path><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"></path><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"></path><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"></path></svg>
+                  Figma
+                </div>
+                <div class="tool-badge" contenteditable="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                  WhatsApp
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               QUADRANT D · DIRIGER (NOM 4 — MUTED TERRACOTTA #9E472A)
+               ================================================================ -->
+          <article class="quadrant q-d">
+            <div class="quad-top">
+              <div class="quad-heading-group">
+                <span class="quad-initial">D</span>
+                <h2 class="quad-name" contenteditable="true">DIRIGER</h2>
+              </div>
+              <span class="quad-member-tag" contenteditable="true"> Rania</span>
+            </div>
+
+            <!-- Situational Leadership Table -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">Leadership Situationnel Justifié</h3>
+              <table class="arch-table">
+                <thead>
+                  <tr>
+                    <th style="width: 28%;" contenteditable="true">Style</th>
+                    <th contenteditable="true">Situation &amp; Justification</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td contenteditable="true"><strong style="color: var(--accent-d);">Persuasif</strong></td>
+                    <td contenteditable="true">Onboarding NLP : expliquer et guider l'équipe sur le traitement du dialecte derja.</td>
+                  </tr>
+                  <tr>
+                    <td contenteditable="true"><strong style="color: var(--accent-d);">Participatif</strong></td>
+                    <td contenteditable="true">Conception des sprints : co-décision sur l'UX du portail pour stimuler l'engagement.</td>
+                  </tr>
+                  <tr>
+                    <td contenteditable="true"><strong style="color: var(--accent-d);">Directif</strong></td>
+                    <td contenteditable="true">Bug critique avant démo : décision rapide et cadrage strict pour tenir le délai jury.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 4-Tier Maslow Pyramid SVG -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">Motivation (Pyramide de Maslow)</h3>
+              <svg width="100%" height="162" viewBox="0 0 980 162" xmlns="http://www.w3.org/2000/svg" aria-label="Pyramide de Maslow">
+                <rect x="0" y="0" width="980" height="162" rx="8" fill="#F4F0EA" stroke="rgba(35,26,20,0.22)" stroke-width="1.5"></rect>
+
+                <!-- Level 4 -->
+                <polygon points="245,10 315,10 360,44 200,44" fill="#9E472A"></polygon>
+                <text x="280" y="33" text-anchor="middle" fill="#FAF7F2" font-family="monospace" font-weight="700" font-size="17.16">4</text>
+                <line x1="348" y1="27" x2="410" y2="27" stroke="#9E472A" stroke-width="1.6" stroke-dasharray="3,3"></line>
+                <text x="420" y="32" fill="#231A14" font-family="sans-serif" font-size="19.14"><tspan font-weight="700">Accomplissement :</tspan> Déployer une IA utile aux campus &amp; PME tunisiennes.</text>
+
+                <!-- Level 3 -->
+                <polygon points="196,47 364,47 409,81 151,81" fill="#B66242"></polygon>
+                <text x="280" y="70" text-anchor="middle" fill="#FAF7F2" font-family="monospace" font-weight="700" font-size="17.16">3</text>
+                <line x1="395" y1="64" x2="435" y2="64" stroke="#B66242" stroke-width="1.6" stroke-dasharray="3,3"></line>
+                <text x="445" y="69" fill="#231A14" font-family="sans-serif" font-size="19.14"><tspan font-weight="700">Estime :</tspan> Valorisation des livrables validés à chaque fin de sprint.</text>
+
+                <!-- Level 2 -->
+                <polygon points="147,84 413,84 458,118 102,118" fill="#8C6239"></polygon>
+                <text x="280" y="107" text-anchor="middle" fill="#FAF7F2" font-family="monospace" font-weight="700" font-size="17.16">2</text>
+                <line x1="444" y1="101" x2="472" y2="101" stroke="#8C6239" stroke-width="1.6" stroke-dasharray="3,3"></line>
+                <text x="482" y="106" fill="#231A14" font-family="sans-serif" font-size="19.14"><tspan font-weight="700">Appartenance :</tspan> Entraide continue &amp; cohésion du groupe de 5.</text>
+
+                <!-- Level 1 -->
+                <polygon points="98,121 462,121 507,155 53,155" fill="#231A14"></polygon>
+                <text x="280" y="144" text-anchor="middle" fill="#C6A678" font-family="monospace" font-weight="700" font-size="17.16">1 · BASE</text>
+                <line x1="492" y1="138" x2="518" y2="138" stroke="#231A14" stroke-width="1.6" stroke-dasharray="3,3"></line>
+                <text x="528" y="143" fill="#231A14" font-family="sans-serif" font-size="19.14"><tspan font-weight="700">Sécurité :</tspan> Charge de travail réaliste adaptée aux examens.</text>
+              </svg>
+            </div>
+
+            <!-- Communication Rituals -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">Rituels de Communication</h3>
+              <div class="comm-trio">
+                <div class="comm-box" contenteditable="true">
+                  <b>DAILY 15 MIN</b>
+                  Point rapide à 9h00 sur WhatsApp (blocages &amp; objectifs du jour).
+                </div>
+                <div class="comm-box" contenteditable="true">
+                  <b>SPRINT REVIEW</b>
+                  Démo hebdomadaire du produit avec retours des testeurs pilotes.
+                </div>
+                <div class="comm-box" contenteditable="true">
+                  <b>RÉTROSPECTIVE</b>
+                  Bilan toutes les 2 semaines pour ajuster la vélocité d'équipe.
+                </div>
+              </div>
+            </div>
+
+            <!-- Conflict Resolution (Atelier 30 min + Méthode DESC) -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">Gestion d'un Conflit (Atelier 30 min + Méthode DESC)</h3>
+              <div class="desc-panel" contenteditable="true">
+                <div><strong>Situation :</strong> Désaccord technique entre règles déterministes vs modèle LLM pur pour le bot.</div>
+                <div class="desc-steps">
+                  <div class="desc-step"><strong>D</strong>écrire les faits</div>
+                  <div class="desc-step"><strong>E</strong>xprimer l'impact</div>
+                  <div class="desc-step"><strong>S</strong>uggérer critères</div>
+                  <div class="desc-step"><strong>C</strong>onséquences</div>
+                </div>
+                <div><strong>Issue :</strong> Atelier de 30 min sur 3 critères (latence, coût DT, précision derja) → <strong>Architecture hybride</strong> retenue.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               QUADRANT C · CONTRÔLER (NOM 5 — DEEP OLIVE SAGE #3E5641)
+               ================================================================ -->
+          <article class="quadrant q-c">
+            <div class="quad-top">
+              <div class="quad-heading-group">
+                <span class="quad-initial">C</span>
+                <h2 class="quad-name" contenteditable="true">CONTRÔLER</h2>
+              </div>
+              <span class="quad-member-tag" contenteditable="true">Motaz</span>
+            </div>
+
+            <!-- 4 Control Steps -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">Les 4 Étapes du Contrôle</h3>
+              <div class="steps-quad">
+                <div class="c-step-card" contenteditable="true"><span>ÉTAPE 01</span>Fixer les KPI</div>
+                <div class="c-step-card" contenteditable="true"><span>ÉTAPE 02</span>Mesurer le réel</div>
+                <div class="c-step-card" contenteditable="true"><span>ÉTAPE 03</span>Comparer (Écarts)</div>
+                <div class="c-step-card" contenteditable="true"><span>ÉTAPE 04</span>Corriger &amp; Boucler</div>
+              </div>
+            </div>
+
+            <!-- 4 KPIs Linked to SMART Objectives -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">4 KPI Reliés aux Objectifs SMART</h3>
+              <table class="arch-table">
+                <thead>
+                  <tr>
+                    <th contenteditable="true">Indicateur (KPI)</th>
+                    <th style="width: 19%;" contenteditable="true">Cible</th>
+                    <th style="width: 19%;" contenteditable="true">Réel</th>
+                    <th style="width: 22%;" contenteditable="true">Écart / Statut</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td contenteditable="true">PME &amp; labos pilotes actifs</td>
+                    <td contenteditable="true"><strong>15 PME</strong></td>
+                    <td contenteditable="true"><strong>12 PME</strong></td>
+                    <td><span class="kpi-pill kpi-gap" contenteditable="true">80 % (-3)</span></td>
+                  </tr>
+                  <tr>
+                    <td contenteditable="true">Temps création ticket</td>
+                    <td contenteditable="true"><strong>&lt; 30 s</strong></td>
+                    <td contenteditable="true"><strong>24 s</strong></td>
+                    <td><span class="kpi-pill kpi-ok" contenteditable="true">Atteint</span></td>
+                  </tr>
+                  <tr>
+                    <td contenteditable="true">Taux de résolution bot</td>
+                    <td contenteditable="true"><strong>≥ 65 %</strong></td>
+                    <td contenteditable="true"><strong>54 %</strong></td>
+                    <td><span class="kpi-pill kpi-gap" contenteditable="true">-11 pts</span></td>
+                  </tr>
+                  <tr>
+                    <td contenteditable="true">Bugs critiques en production</td>
+                    <td contenteditable="true"><strong>0</strong></td>
+                    <td contenteditable="true"><strong>0</strong></td>
+                    <td><span class="kpi-pill kpi-ok" contenteditable="true">Atteint</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- SVG Sprint Burndown Chart -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">Sprint Burndown Chart (Sprint 4 · 14 Jours)</h3>
+              <svg width="100%" height="156" viewBox="0 0 980 156" xmlns="http://www.w3.org/2000/svg" aria-label="Sprint Burndown Chart">
+                <rect x="0" y="0" width="980" height="156" rx="8" fill="#F4F0EA" stroke="rgba(35,26,20,0.22)" stroke-width="1.5"></rect>
+
+                <!-- Axes -->
+                <line x1="78" y1="22" x2="78" y2="128" stroke="#231A14" stroke-width="1.8"></line>
+                <line x1="78" y1="128" x2="945" y2="128" stroke="#231A14" stroke-width="1.8"></line>
+
+                <!-- Horizontal Grid -->
+                <g font-family="monospace" font-size="15.84" fill="#4A3F37" font-weight="600">
+                  <text x="24" y="27">40 pts</text>
+                  <line x1="78" y1="24" x2="945" y2="24" stroke="rgba(35,26,20,0.12)"></line>
+                  <text x="24" y="61">25 pts</text>
+                  <line x1="78" y1="58" x2="945" y2="58" stroke="rgba(35,26,20,0.12)"></line>
+                  <text x="24" y="96">10 pts</text>
+                  <line x1="78" y1="93" x2="945" y2="93" stroke="rgba(35,26,20,0.12)"></line>
+                  <text x="46" y="132">0</text>
+                </g>
+
+                <!-- X Axis Days -->
+                <g font-family="monospace" font-size="15.84" fill="#4A3F37" font-weight="600">
+                  <text x="72" y="146">J1</text>
+                  <text x="245" y="146">J4</text>
+                  <text x="480" y="146">J8</text>
+                  <text x="715" y="146">J11</text>
+                  <text x="926" y="146">J14</text>
+                </g>
+
+                <!-- Planned Curve (Dashed) -->
+                <line x1="78" y1="24" x2="935" y2="128" stroke="#8C6239" stroke-width="2.5" stroke-dasharray="8,6"></line>
+
+                <!-- Actual Curve (Solid Olive Sage) -->
+                <polyline points="78,24 198,38 318,54 438,70 490,73 610,80 730,100 850,118 935,126" fill="none" stroke="#3E5641" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+                <circle cx="78" cy="24" r="4.5" fill="#3E5641"></circle>
+                <circle cx="318" cy="54" r="4.5" fill="#3E5641"></circle>
+                <circle cx="490" cy="73" r="5.5" fill="#9E472A"></circle>
+                <circle cx="730" cy="100" r="4.5" fill="#3E5641"></circle>
+                <circle cx="935" cy="126" r="5" fill="#3E5641"></circle>
+
+                <!-- Annotation -->
+                <rect x="506" y="42" width="235" height="26" rx="5" fill="#FAF7F2" stroke="#9E472A" stroke-width="1.5"></rect>
+                <text x="623" y="59" text-anchor="middle" fill="#9E472A" font-family="sans-serif" font-weight="700" font-size="16.5">J8 : Ralentissement corpus derja</text>
+
+                <!-- Legend -->
+                <g font-family="sans-serif" font-size="17.16" font-weight="700">
+                  <line x1="685" y1="14" x2="718" y2="14" stroke="#8C6239" stroke-width="2.5" stroke-dasharray="6,4"></line>
+                  <text x="725" y="18" fill="#4A3F37">Planifié</text>
+                  <line x1="795" y1="14" x2="828" y2="14" stroke="#3E5641" stroke-width="3.8"></line>
+                  <text x="835" y="18" fill="#231A14">Réel</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Variances & Corrective Actions (Ishikawa) -->
+            <div class="section-block">
+              <h3 class="sec-label" contenteditable="true">Écarts &amp; Actions Correctives (Ishikawa)</h3>
+              <div class="ishikawa-panel">
+                <div class="ish-line" contenteditable="true">
+                  <span class="ish-tag">Écart (R – P) :</span>
+                  <span>Résolution bot à <strong>54 %</strong> vs <strong>65 %</strong> prévu (<strong>-11 pts</strong>) ; 12/15 PME pilotes actives.</span>
+                </div>
+                <div class="ish-line" contenteditable="true">
+                  <span class="ish-tag">Cause (Ishikawa) :</span>
+                  <span>Méthode/Corpus : mélange <em>français-derja</em> (code-switching) insuffisamment couvert.</span>
+                </div>
+                <div class="ish-line" contenteditable="true">
+                  <span class="ish-tag">Action → Retour P :</span>
+                  <span>Ajout de <strong>+400 variantes dialectales</strong> &amp; démo campus Sousse → <strong>Replanification Sprint 5</strong>.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- ==================================================================
+             3. BOTTOM STRIP (#231A14): LE FIL ROUGE (75%) + FORMULAIRE QR CODE (25%)
+             ================================================================== -->
+        <footer class="bottom-strip" aria-label="Boucle PODC et Formulaire QR Code">
+          <!-- Left 75%: Le Fil Rouge -->
+          <div class="fil-rouge-col">
+            <div class="fil-rouge-kicker" contenteditable="true">
+              LE FIL ROUGE · BOUCLE CONTINUE DU PROCESSUS PODC
+            </div>
+
+            <div class="podc-loop-chain" contenteditable="true">
+              <span class="loop-node"><strong>P</strong> Fixe les SMART</span>
+              <span class="loop-arrow">→</span>
+              <span class="loop-node"><strong>O</strong> Répartit les ressources</span>
+              <span class="loop-arrow">→</span>
+              <span class="loop-node"><strong>D</strong> Mobilise l'équipe</span>
+              <span class="loop-arrow">→</span>
+              <span class="loop-node"><strong>C</strong> Mesure les KPI</span>
+              <span class="loop-return">↺ Retour vers P</span>
+            </div>
+
+            <div class="bottom-submeta" contenteditable="true">
+              École Polytechnique de Sousse · Projet Génie Logiciel &amp; Gestion d'Entreprise · Format A0 (84,1 × 118,9 cm)
+            </div>
+          </div>
+
+          <!-- Right 25%: Dedicated FORMULAIRE QR CODE Box (36mm x 36mm = 136px x 136px) -->
+          <div class="qr-module" aria-label="Emplacement QR Code Formulaire">
+            <div class="qr-box-36mm" id="qr-dropzone" onclick="triggerQrPicker()" title="Cliquez pour insérer l'image du QR code">
+              <div class="qr-corner qr-tl"></div>
+              <div class="qr-corner qr-tr"></div>
+              <div class="qr-corner qr-bl"></div>
+              <div class="qr-corner qr-br"></div>
+              <div class="qr-cross-h"></div>
+              <div class="qr-cross-v"></div>
+
+              <div class="qr-placeholder-content" id="qr-placeholder">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#231A14" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 19h2v2h-2zM19 14h2v2h-2z"></path>
+                </svg>
+                <span>EMPLACEMENT<br>QR CODE</span>
+              </div>
+
+              <img id="qr-preview-img" alt="QR Code du Formulaire m3ak">
+            </div>
+
+            <div class="qr-caption-stack">
+              <div class="qr-title" contenteditable="true">FORMULAIRE QR CODE</div>
+              <p class="qr-desc" contenteditable="true">
+                Scannez pour accéder à l'enquête terrain &amp; au bêta-test <strong>m3ak</strong>.
+              </p>
+              <span class="qr-hint no-print">
+                Cliquez sur le cadre blanc ou « Charger image QR » pour insérer votre QR.
+              </span>
+            </div>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SELF-CONTAINED JAVASCRIPT: INSTANT VIEWPORT SCALING, QR UPLOAD & PRINT
+       ======================================================================== -->
+  <script>
+    var currentZoomMode = 'fit';
+
+    function showToast(msg) {
+      var el = document.getElementById('toast-msg');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(function () {
+        el.classList.remove('visible');
+      }, 3000);
+    }
+
+    // Guarantees the entire 2245x3179 poster is immediately visible and sharp on any viewport
+    function updatePosterScale() {
+      var poster = document.getElementById('poster');
+      var stage = document.getElementById('poster-stage');
+      if (!poster || !stage) return;
+
+      var nativeW = 2245;
+      var nativeH = 3179;
+      var scale = 1;
+
+      if (currentZoomMode === 'fit') {
+        var availW = Math.max(window.innerWidth - 24, 260);
+        scale = Math.min(availW / nativeW, 1);
+      } else {
+        scale = Number(currentZoomMode) || 1;
+      }
+
+      poster.style.transform = 'scale(' + scale + ')';
+      stage.style.width = Math.round(nativeW * scale) + 'px';
+      stage.style.height = Math.round(nativeH * scale) + 'px';
+    }
+
+    function setZoom(mode) {
+      currentZoomMode = mode;
+      var ids = ['btn-fit', 'btn-0.25', 'btn-0.5', 'btn-0.75', 'btn-1'];
+      ids.forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (btn) {
+          btn.classList.toggle('active', id === 'btn-' + mode);
+        }
+      });
+      updatePosterScale();
+    }
+
+    function triggerQrPicker() {
+      var input = document.getElementById('qr-file-input');
+      if (input) input.click();
+    }
+
+    function handleQrUpload(event) {
+      var file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        var img = document.getElementById('qr-preview-img');
+        var placeholder = document.getElementById('qr-placeholder');
+        if (img && e.target && e.target.result) {
+          img.src = e.target.result;
+          img.style.display = 'block';
+          if (placeholder) placeholder.style.display = 'none';
+          showToast('QR code du formulaire inséré avec succès.');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetQrImage() {
+      var img = document.getElementById('qr-preview-img');
+      var placeholder = document.getElementById('qr-placeholder');
+      var input = document.getElementById('qr-file-input');
+      if (img) {
+        img.removeAttribute('src');
+        img.style.display = 'none';
+      }
+      if (placeholder) {
+        placeholder.style.display = 'flex';
+      }
+      if (input) {
+        input.value = '';
+      }
+      showToast('Emplacement QR code réinitialisé.');
+    }
+
+    function printPosterA1() {
+      showToast('Préparation de l’export PDF / Impression A1 (594 × 841 mm)...');
+      setTimeout(function () {
+        window.print();
+      }, 150);
+    }
+
+    // Run immediately on script parse + DOMContentLoaded + resize so it never renders blank
+    updatePosterScale();
+    document.addEventListener('DOMContentLoaded', updatePosterScale);
+    window.addEventListener('resize', function () {
+      if (currentZoomMode === 'fit') {
+        updatePosterScale();
+      }
+    });
+  </script>
+
+</body></html>
